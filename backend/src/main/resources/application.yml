@@ -1,0 +1,45 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: consumption-date
+  datasource:
+    url: jdbc:mysql://localhost:3306/wechat?useSSL=false&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
+wechat:
+  appid: ${WECHAT_APP_ID}
+  secret: ${WECHAT_SECRET}
+  code2session-url: https://api.weixin.qq.com/sns/jscode2session
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-expire-seconds: 86400
+  refresh-expire-seconds: 604800
+
+#logging:
+#  level:
+#    com.example.accounting: debug
+#    io.jsonwebtoken: debug
+#    org.springframework.security: debug
+logging:
+  level:
+    # 把你项目 Mapper 接口所在的包改成 DEBUG
+    # 例如：com.example.mapper 或 com.des Shui.dao.mapper
+    com.yourproject.mapper: debug     # 替换成你实际的 mapper 包路径
+    # 如果想全局看 MyBatis 相关日志（可选）
+    com.baomidou.mybatisplus: debug
